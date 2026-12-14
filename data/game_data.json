@@ -1,0 +1,106 @@
+{
+  "config": {
+    "targetDurationSec": 90,
+    "skillDraftIntervalSec": 15,
+    "playerBaseHp": 5,
+    "playerBaseAtk": 20,
+    "perfectWindowMs": 90,
+    "goodWindowMs": 220,
+    "perfectCounterMult": 1.5,
+    "goodCounterMult": 0.5,
+    "hitstopPerfectMs": 50,
+    "hitstopGoodMs": 20
+  },
+  "enemies": [
+    {
+      "id": "slime_basic",
+      "name": "기본 슬라임",
+      "hp": 40,
+      "atk": 1,
+      "telegraphMs": 900,
+      "attackIntervalMs": 1400,
+      "comboHits": 1,
+      "color": "#4ade80"
+    },
+    {
+      "id": "dash_imp",
+      "name": "속공 임프",
+      "hp": 35,
+      "atk": 1,
+      "telegraphMs": 620,
+      "attackIntervalMs": 1050,
+      "comboHits": 1,
+      "color": "#facc15"
+    },
+    {
+      "id": "heavy_golem",
+      "name": "중갑 골렘",
+      "hp": 100,
+      "atk": 1,
+      "telegraphMs": 1200,
+      "attackIntervalMs": 1800,
+      "comboHits": 2,
+      "color": "#a855f7"
+    },
+    {
+      "id": "boss_reaper",
+      "name": "시간의 사신 (BOSS)",
+      "hp": 310,
+      "atk": 2,
+      "telegraphMs": 680,
+      "attackIntervalMs": 1500,
+      "comboHits": 3,
+      "color": "#ef4444"
+    }
+  ],
+  "skills": [
+    {
+      "id": "wide_window",
+      "name": "예리한 감각",
+      "desc": "Perfect 판정 시간 +25ms 증가",
+      "effectType": "perfect_window_add",
+      "value": 25
+    },
+    {
+      "id": "crit_surge",
+      "name": "일섬 강화",
+      "desc": "Perfect 반격 피해 배율 +0.4 증가",
+      "effectType": "perfect_mult_add",
+      "value": 0.4
+    },
+    {
+      "id": "chain_lightning",
+      "name": "연쇄 번개",
+      "desc": "3콤보마다 추가 고정 피해 15",
+      "effectType": "combo_bonus_dmg",
+      "value": 25
+    },
+    {
+      "id": "vampiric_parry",
+      "name": "흡혈 패링",
+      "desc": "Perfect 5회 누적 시 HP 1 회복",
+      "effectType": "perfect_heal_count",
+      "value": 5
+    },
+    {
+      "id": "heavy_edge",
+      "name": "강화된 칼날",
+      "desc": "기본 공격력 +10 증가",
+      "effectType": "base_atk_add",
+      "value": 8
+    },
+    {
+      "id": "slow_time",
+      "name": "시간 왜곡",
+      "desc": "적 공격 예고 시간 +120ms 여유",
+      "effectType": "telegraph_add",
+      "value": 120
+    }
+  ],
+  "waves": [
+    { "startSec": 0, "endSec": 25, "pool": ["slime_basic"] },
+    { "startSec": 25, "endSec": 50, "pool": ["slime_basic", "dash_imp"] },
+    { "startSec": 50, "endSec": 75, "pool": ["dash_imp", "heavy_golem"] },
+    { "startSec": 75, "endSec": 90, "pool": ["boss_reaper"], "isBossWave": true }
+  ]
+}

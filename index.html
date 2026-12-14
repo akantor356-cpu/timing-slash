@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Timing Slash — Graybox MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 상단 HUD -->
+    <header id="hud">
+      <div class="hud-group">
+        <span class="hud-label">HP</span>
+        <div id="hp-bar" class="hp-hearts"></div>
+      </div>
+      <div class="hud-group center">
+        <span id="wave-label" class="wave-badge">WAVE 1</span>
+        <span id="timer-display" class="timer">00:00 / 01:30</span>
+      </div>
+      <div class="hud-group right">
+        <span class="hud-label">COMBO</span>
+        <span id="combo-display" class="combo">0</span>
+        <button id="sound-toggle-btn" class="btn-outline" type="button">🔊 SFX</button>
+        <button id="debug-toggle-btn" class="btn-outline" type="button">밸런스 튜닝</button>
+      </div>
+    </header>
+
+    <!-- 메인 게임 영역 -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- 시작 오버레이 -->
+      <div id="start-overlay" class="overlay">
+        <h1>TIMING SLASH</h1>
+        <p class="subtitle">원버튼 저스트 패링 · 90초 로그라이트 아케이드</p>
+        <p class="hint">조작: 마우스 좌클릭 / 화면 터치 / Space</p>
+        <button id="start-btn" class="btn-primary" type="button">게임 시작</button>
+      </div>
+
+      <!-- 스킬 3지선다 모달 -->
+      <div id="skill-modal" class="overlay hidden">
+        <h2>스킬 선택</h2>
+        <p class="subtitle">전투를 강화할 스킬 1개를 선택하세요</p>
+        <div id="skill-cards" class="skill-grid"></div>
+      </div>
+
+      <!-- 결과 화면 오버레이 -->
+      <div id="result-overlay" class="overlay hidden">
+        <h2 id="result-title">GAME OVER</h2>
+        <div class="result-stats">
+          <div class="stat-row"><span>생존 시간</span><strong id="stat-time">00:00</strong></div>
+          <div class="stat-row"><span>Perfect 비율</span><strong id="stat-perfect">0%</strong></div>
+          <div class="stat-row"><span>최대 콤보</span><strong id="stat-combo">0</strong></div>
+          <div class="stat-row"><span>총 입힌 피해량</span><strong id="stat-damage">0</strong></div>
+        </div>
+        <div class="result-skills">
+          <span class="hud-label">획득 스킬</span>
+          <div id="stat-skills" class="skill-tags">없음</div>
+        </div>
+        <button id="restart-btn" class="btn-primary" type="button">다시 시작</button>
+      </div>
+    </main>
+
+    <!-- 우측 접이식 실시간 밸런스 디버그 패널 -->
+    <aside id="debug-panel" class="debug-panel collapsed">
+      <div class="debug-header">
+        <strong>실시간 밸런스 튜닝</strong>
+        <button id="debug-close-btn" class="btn-close" type="button">✕</button>
+      </div>
+      <div class="debug-body">
+        <label class="slider-item">
+          <div class="slider-top">
+            <span>Perfect 판정 시간</span>
+            <strong id="val-perfect">90ms</strong>
+          </div>
+          <input id="slider-perfect" type="range" min="30" max="200" step="5" value="90" />
+        </label>
+
+        <label class="slider-item">
+          <div class="slider-top">
+            <span>적 공격 속도 배율</span>
+            <strong id="val-speed">1.0x</strong>
+          </div>
+          <input id="slider-speed" type="range" min="0.5" max="1.5" step="0.1" value="1.0" />
+        </label>
+
+        <label class="slider-item">
+          <div class="slider-top">
+            <span>플레이어 기본 공격력</span>
+            <strong id="val-atk">20</strong>
+          </div>
+          <input id="slider-atk" type="range" min="10" max="60" step="2" value="20" />
+        </label>
+
+        <button id="debug-reset-btn" class="btn-outline full" type="button">기본값 복원</button>
+        <p class="debug-note">플레이 중 슬라이더 변경 시 즉시 판정과 데미지에 반영됩니다.</p>
+      </div>
+    </aside>
+  </div>
+<script src="js/sound.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
